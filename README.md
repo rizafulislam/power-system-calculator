@@ -1,8 +1,19 @@
 # Power System Calculator
 
+[![Build Windows app](https://github.com/rizafulislam/power-system-calculator/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/rizafulislam/power-system-calculator/actions/workflows/build.yml)
+
 If you are checking an undergraduate power system problem by hand, knowing only the final answer makes it hard to spot where a sign or per-unit conversion drifted. I built this offline Python and Tkinter desktop calculator (Department of EEE, JUST) to solve standard steady-state and transient problems while displaying intermediate values—`ABCD` constants, sequence currents, `Y_bus`, and solver convergence history—alongside each result.
 
 All numerical solvers live in `powercalc/core/` using plain Python and NumPy with no GUI coupling, so the math can be read and tested independently of Tkinter.
+
+## Windows downloads (v1.0.0)
+
+Both versions run offline on 64-bit Windows and include Python and the required packages.
+
+- [Windows installer (.exe)](https://github.com/rizafulislam/power-system-calculator/releases/download/v1.0.0/PowerSystemCalculator-Setup-1.0.0.exe) — Run the installer and follow the setup prompts.
+- [Portable version (.zip)](https://github.com/rizafulislam/power-system-calculator/releases/download/v1.0.0/PowerSystemCalculator-Portable-1.0.0.zip) — Extract the entire ZIP, then open `PowerSystemCalculator.exe` from the extracted folder. Keep the `_internal` folder alongside it.
+
+[View the latest release and notes](https://github.com/rizafulislam/power-system-calculator/releases/latest)
 
 ![Load flow tab](docs/screenshot-loadflow.png)
 
@@ -44,9 +55,11 @@ python -m pytest -q
 
 Windows PowerShell uses the same commands from the repository root.
 
-## Windows Packaging Status
+## Building the Windows app
 
-The repository includes a local build script (`build.bat`), an Inno Setup configuration (`installer.iss`), and a GitHub Actions workflow (`.github/workflows/build.yml`). The workflow runs `pytest` before building and restricts `contents: write` strictly to the `release` job triggered on a published GitHub release (`release: types: [published]`). The Windows installer build and interactive GUI packaging have not yet been executed on GitHub Actions; run the workflow or `build.bat` on Windows to test packaging before treating it as a downloadable installer.
+The [GitHub Actions workflow](.github/workflows/build.yml) runs the test suite before packaging the app with PyInstaller and creating the installer with Inno Setup. The [v1.0.0 release build](https://github.com/rizafulislam/power-system-calculator/actions/runs/50532705904) produced both Windows downloads.
+
+To build locally, run `build.bat` from the project folder on Windows. Install Inno Setup 6 if you also want to create the installer.
 
 ## Limitations
 

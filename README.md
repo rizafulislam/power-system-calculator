@@ -2,7 +2,7 @@
 
 [![Build Windows app](https://github.com/rizafulislam/power-system-calculator/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/rizafulislam/power-system-calculator/actions/workflows/build.yml)
 
-If you are checking an undergraduate power system problem by hand, knowing only the final answer makes it hard to spot where a sign or per-unit conversion drifted. I built this offline Python and Tkinter desktop calculator (Department of EEE, JUST) to solve standard steady-state and transient problems while displaying intermediate values—`ABCD` constants, sequence currents, `Y_bus`, and solver convergence history—alongside each result.
+If you are checking an undergraduate power system problem by hand, knowing only the final answer makes it hard to spot where a sign or per-unit conversion drifted. I built this offline Python and Tkinter desktop calculator to solve standard steady-state and transient problems while displaying intermediate values—`ABCD` constants, sequence currents, `Y_bus`, and solver convergence history—alongside each result.
 
 All numerical solvers live in `powercalc/core/` using plain Python and NumPy with no GUI coupling, so the math can be read and tested independently of Tkinter.
 
